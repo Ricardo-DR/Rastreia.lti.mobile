@@ -2,6 +2,7 @@ package br.dev.rastreialti.app.conexao
 
 import br.dev.rastreialti.app.models.Carga
 import br.dev.rastreialti.app.models.Login
+import br.dev.rastreialti.app.models.SolicitacaoCargaRequest
 import br.dev.rastreialti.app.models.Token
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
@@ -35,6 +36,12 @@ interface ApiRequest{
         @Header("Authorization") authHeader: String,
         @Path("id") id: Long
     ): Carga
+
+    @POST("cargas/solicitar")
+    suspend fun solicitarCarga(
+        @Header("Authorization") authHeader: String,
+        @Body request: SolicitacaoCargaRequest
+    ): retrofit2.Response<Unit>
 }
 
 object RetrofitClient {

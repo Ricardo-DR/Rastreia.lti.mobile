@@ -2,7 +2,6 @@ package br.dev.rastreialti.app.views
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -29,7 +28,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -40,12 +38,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import br.dev.rastreialti.app.models.Carga
-import br.dev.rastreialti.app.models.Etapa
 import br.dev.rastreialti.app.models.StatusLogistica
 import br.dev.rastreialti.app.ui.theme.corAzulao
 import br.dev.rastreialti.app.ui.theme.corBranca
@@ -63,6 +59,7 @@ import br.dev.rastreialti.app.viewModels.HomeViewModel
 fun HomeScreen(
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(),
+    onNavigateToSolicitarCarga: () -> Unit = {},
     onLogout: () -> Unit = {},
     onCargaClick: (Long) -> Unit = {},
 
@@ -94,6 +91,7 @@ fun HomeScreen(
     MenuHamburguer(
         titulo = "Minhas cargas",
         rotaAtual = RotaMenu.DASHBOARD,
+        onNavigateToSolicitarCarga = onNavigateToSolicitarCarga,
         onLogout = onLogout,
         modifier = modifier
     ) { innerPadding ->

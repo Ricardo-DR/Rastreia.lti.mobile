@@ -9,6 +9,7 @@ import androidx.navigation.navArgument
 import br.dev.rastreialti.app.views.CargaScreen
 import br.dev.rastreialti.app.views.HomeScreen
 import br.dev.rastreialti.app.views.LoginScreen
+import br.dev.rastreialti.app.views.SolicitarCargaScreen
 
 @Composable
 fun AppNavigation(){
@@ -29,12 +30,27 @@ fun AppNavigation(){
         }
         composable("home"){
             HomeScreen(
+                onNavigateToSolicitarCarga = {
+                    navController.navigate("solicitar") {
+                        launchSingleTop = true
+                    }
+                },
                 onCargaClick = { id ->
                     navController.navigate("carga/$id")
                 },
                 onLogout = {
                     navController.navigate("login"){
                         popUpTo(0){ inclusive = true}
+                    }
+                }
+            )
+        }
+        composable("solicitar") {
+            SolicitarCargaScreen(
+                onNavigateToDashboard = { navController.popBackStack() },
+                onLogout = {
+                    navController.navigate("login") {
+                        popUpTo(0) { inclusive = true }
                     }
                 }
             )

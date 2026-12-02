@@ -24,3 +24,12 @@ data class Nota(
     val numero: String,
     val serie: String? = null
 )
+
+@Serializable
+data class SolicitacaoCargaRequest(
+    val origem: String,
+    val destinoFinal: String,
+    val numerosNfe: List<String> = emptyList(),
+    val numerosPo: List<String>,
+    val numerosInvoice: List<String>
+)

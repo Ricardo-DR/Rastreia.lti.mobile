@@ -34,7 +34,7 @@ class CargaViewModel: ViewModel() {
                     404 -> erro = "Carga não encontrada"
                     else -> erro = "Erro ao carregar carga (${e.code()})"
                 }
-            } catch (e: Exception){
+            } catch (_: Exception){
                 erro = "Sem conexão com o servidor"
             } finally {
                 carregando = false

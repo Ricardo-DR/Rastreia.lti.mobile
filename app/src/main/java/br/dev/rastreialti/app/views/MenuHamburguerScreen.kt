@@ -7,10 +7,11 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ExitToApp
-import androidx.compose.material.icons.filled.BarChart
+import androidx.compose.material.icons.filled.AddBox
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.CenterAlignedTopAppBar
+import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -23,18 +24,14 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberDrawerState
-import androidx.compose.material3.DrawerValue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import br.dev.rastreialti.app.conexao.RetrofitClient
-import br.dev.rastreialti.app.ui.theme.RastreialtiTheme
 import br.dev.rastreialti.app.ui.theme.corAzulao
 import br.dev.rastreialti.app.ui.theme.corBranca
 import br.dev.rastreialti.app.ui.theme.corCinza
@@ -43,17 +40,20 @@ import br.dev.rastreialti.app.ui.theme.corQuaseBranca
 import kotlinx.coroutines.launch
 
 enum class RotaMenu {
-    DASHBOARD
+    DASHBOARD,
+    SOLICITAR_CARGA,
+
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MenuHamburguer(
+    modifier: Modifier = Modifier,
     titulo: String,
     rotaAtual: RotaMenu,
     onNavigateToDashboard: () -> Unit = { },
+    onNavigateToSolicitarCarga: () -> Unit = {},
     onLogout: () -> Unit = {},
-    modifier: Modifier = Modifier,
     content: @Composable (PaddingValues) -> Unit
 ) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
@@ -109,6 +109,26 @@ fun MenuHamburguer(
                     )
                 )
 
+                NavigationDrawerItem(
+                    icon = { Icon(Icons.Default.AddBox, contentDescription = null) },
+                    label = { Text("Solicitar carga") },
+                    selected = rotaAtual == RotaMenu.SOLICITAR_CARGA,
+                    onClick = {
+                        scope.launch { drawerState.close() }
+                        if (rotaAtual != RotaMenu.SOLICITAR_CARGA) {
+                            onNavigateToSolicitarCarga()
+                        }
+                    },
+                    modifier = Modifier.padding(NavigationDrawerItemDefaults.ItemPadding),
+                    colors = NavigationDrawerItemDefaults.colors(
+                        selectedContainerColor = corQuaseBranca,
+                        selectedIconColor = corAzulao,
+                        selectedTextColor = corAzulao,
+                        unselectedIconColor = corAzulao,
+                        unselectedTextColor = corAzulao
+                    )
+                )
+
                 Spacer(modifier = Modifier.weight(1f))
                 HorizontalDivider(color = corQuaseBranca)
 
@@ -126,7 +146,7 @@ fun MenuHamburguer(
                         scope.launch {
                             try {
                                 RetrofitClient.apiService.logout("Bearer ${RetrofitClient.token}")
-                            } catch (e: Exception){
+                            } catch (_: Exception){
                             } finally {
                                 RetrofitClient.token = ""
                                 onLogout()

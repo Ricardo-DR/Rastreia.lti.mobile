@@ -36,16 +36,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import br.dev.rastreialti.app.models.Caminhao
 import br.dev.rastreialti.app.models.Carga
-import br.dev.rastreialti.app.models.Carreta
 import br.dev.rastreialti.app.models.Etapa
-import br.dev.rastreialti.app.models.Motorista
-import br.dev.rastreialti.app.models.Nota
 import br.dev.rastreialti.app.models.StatusLogistica
 import br.dev.rastreialti.app.ui.theme.corAzulao
 import br.dev.rastreialti.app.ui.theme.corBranca

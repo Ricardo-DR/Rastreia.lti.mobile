@@ -5,7 +5,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.compose.viewModel
 import br.dev.rastreialti.app.conexao.RetrofitClient
 import br.dev.rastreialti.app.models.Carga
 import br.dev.rastreialti.app.models.Etapa
@@ -17,7 +16,6 @@ class HomeViewModel : ViewModel() {
     var cargas by mutableStateOf<List<Carga>>(emptyList())
     var carregando by mutableStateOf(false)
     var erro by mutableStateOf<String?>(null)
-    var etapas by mutableStateOf<List<Etapa>>(emptyList())
     var busca by mutableStateOf("")
     var filtroSelecionado by mutableStateOf("Todas")
     val filtros = listOf("Todas", "Em viagem", "Pendente", "Concluída")
